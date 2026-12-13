@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { deleteCourse, getCourse } from '../../api/courses'
 import ConfirmModal from '../../components/ConfirmModal'
+import CourseTasks from '../../components/courses/CourseTasks'
 import '../../styles/courses.css'
 
 function formatDate(value) {
@@ -158,6 +159,8 @@ function CourseDetails() {
           </div>
         </dl>
       </article>
+
+      <CourseTasks courseId={id} />
 
       <ConfirmModal
         busy={deleting}
