@@ -8,12 +8,12 @@ function CourseEdit() {
   const { id } = useParams()
   const navigate = useNavigate()
   const [course, setCourse] = useState(null)
-  const [status, setStatus] = useState('loading') // 'loading' | 'error' | 'success'
+  const [status, setStatus] = useState('loading') 
 
-  // Load the current values first, so the form starts filled in
+ 
   useEffect(() => {
     const controller = new AbortController()
-    setStatus('loading')
+   
     getCourse(id, controller.signal)
       .then((data) => {
         setCourse(data)
@@ -26,8 +26,7 @@ function CourseEdit() {
   }, [id])
 
   async function handleUpdate(values) {
-    // PUT replaces the whole record, so we also send the owner (userId)
-    // or MockAPI would drop it
+    
     await updateCourse(id, { ...values, userId: course.userId?.id ?? course.userId })
     navigate(`/courses/${id}`, {
       state: { message: 'Course updated successfully.' },

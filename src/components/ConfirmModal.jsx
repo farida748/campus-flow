@@ -1,12 +1,10 @@
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 
-// createPortal renders the modal directly inside <body>, outside the page
-// layout, so it always sits on top of everything (no z-index / overflow issues).
 function ConfirmModal({ open, title, message, confirmLabel = 'Confirm', busy, onConfirm, onCancel }) {
   useEffect(() => {
     if (!open) return
-    // Close the modal with the Escape key
+   
     function handleKey(event) {
       if (event.key === 'Escape' && !busy) onCancel()
     }

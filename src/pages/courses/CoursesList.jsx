@@ -7,10 +7,10 @@ import '../../styles/courses.css'
 
 function CoursesList() {
   const [courses, setCourses] = useState([])
-  const [status, setStatus] = useState('loading') // 'loading' | 'error' | 'success'
+  const [status, setStatus] = useState('loading') 
   const [search, setSearch] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
-  // Success message sent after deleting a course
+ 
   const location = useLocation()
   const successMessage = location.state?.message
 
@@ -32,7 +32,7 @@ function CoursesList() {
 
     fetchCourses()
 
-    // Cancel the request if the user leaves the page before it finishes
+   
     return () => controller.abort()
   }, [reloadKey])
 

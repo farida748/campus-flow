@@ -11,14 +11,14 @@ function validate(values) {
   return errors
 }
 
-// One form used for both "Add course" and "Edit course".
+
 function CourseForm({ initialValues = emptyCourse, submitLabel, cancelTo, onSubmit }) {
   const [values, setValues] = useState({ ...emptyCourse, ...initialValues })
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
 
-  // useRef gives us the real <input> DOM element so we can focus it
+  
   const nameInputRef = useRef(null)
 
   useEffect(() => {
@@ -50,7 +50,7 @@ function CourseForm({ initialValues = emptyCourse, submitLabel, cancelTo, onSubm
         description: values.description.trim(),
       })
     } catch (error) {
-      // Show the API's own message when it sends one (e.g. MockAPI record limit)
+     
       const apiMessage = error.response?.data?.error
       setSubmitError(apiMessage || 'Something went wrong while saving. Please try again.')
       setSubmitting(false)

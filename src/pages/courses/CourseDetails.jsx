@@ -14,16 +14,16 @@ function formatDate(value) {
 }
 
 function CourseDetails() {
-  // :id comes from the route "courses/:id" in router.jsx
+ 
   const { id } = useParams()
   const [course, setCourse] = useState(null)
-  const [status, setStatus] = useState('loading') // 'loading' | 'error' | 'not-found' | 'success'
+  const [status, setStatus] = useState('loading') 
   const [reloadKey, setReloadKey] = useState(0)
   const [showDelete, setShowDelete] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState('')
   const navigate = useNavigate()
-  // Success message sent by the create/edit pages through navigate(..., { state })
+ 
   const location = useLocation()
   const successMessage = location.state?.message
 
@@ -38,14 +38,14 @@ function CourseDetails() {
         setStatus('success')
       } catch (error) {
         if (controller.signal.aborted) return
-        // 404 means the id does not exist, anything else is a real error
+       
         setStatus(error.response?.status === 404 ? 'not-found' : 'error')
       }
     }
 
     fetchCourse()
 
-    // Cancel the request if the user leaves the page or the id changes
+   
     return () => controller.abort()
   }, [id, reloadKey])
 
