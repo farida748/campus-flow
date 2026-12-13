@@ -1,0 +1,266 @@
+/* Tasks module styles.
+   All classes are prefixed with task- so they cannot clash with the shared
+   Courses and Dashboard styles. Page layout reuses the courses-* and
+   course-details classes so the Tasks pages match Courses. */
+
+.task-page .task-inline-button {
+  padding: 0;
+  font-weight: 700;
+}
+
+/* ---------- Toolbar: search, filters, sort ---------- */
+
+.task-toolbar {
+  display: grid;
+  gap: 14px;
+  margin: 8px 0 24px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.task-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  color: var(--ink-faint);
+  background: var(--surface-soft);
+}
+
+.task-search:focus-within {
+  border-color: var(--green);
+  background: var(--surface);
+}
+
+.task-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+}
+
+.task-filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.task-select {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.task-select select,
+.task-form select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.task-select select:focus,
+.task-form select:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(49, 107, 80, 0.12);
+}
+
+.task-form select[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.task-toolbar-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.task-count {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+/* ---------- Task list cards ---------- */
+
+.task-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.task-grid > li {
+  display: flex;
+}
+
+.task-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.task-card:hover,
+.task-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(49, 107, 80, 0.35);
+}
+
+.task-card h2 {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.task-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-card-course {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.task-card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.task-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.task-card-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-card-open {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ---------- Badges ---------- */
+
+.task-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.task-badge-priority-low {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.task-badge-priority-medium {
+  background: var(--amber-soft);
+  color: #8a5a1f;
+}
+
+.task-badge-priority-high {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.task-badge-status-to-do {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.task-badge-status-in-progress {
+  background: var(--amber-soft);
+  color: #8a5a1f;
+}
+
+.task-badge-status-completed {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+/* ---------- Details page ---------- */
+
+.task-details-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-details-description {
+  white-space: pre-wrap;
+}
+
+/* ---------- Form ---------- */
+
+.task-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 18px;
+}
+
+.task-form-hint {
+  color: var(--amber);
+  font-size: 13px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .task-filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .task-toolbar-footer {
+    justify-content: stretch;
+  }
+
+  .task-toolbar-footer .secondary-button {
+    width: 100%;
+  }
+}

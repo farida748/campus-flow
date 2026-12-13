@@ -1,7 +1,8 @@
+import { extractList } from './responseUtils'
 import apiClient from './client'
 export async function getCourses(signal) {
   const response = await apiClient.get('/courses', { signal })
-  return response.data.data ?? []
+  return extractList(response.data)
 }
 
 
