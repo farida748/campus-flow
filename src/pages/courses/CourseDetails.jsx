@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { getCourse } from '../../api/courses'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { deleteCourse, getCourse } from '../../api/courses'
+import ConfirmModal from '../../components/ConfirmModal'
 import '../../styles/courses.css'
 
 function formatDate(value) {
@@ -18,6 +19,13 @@ function CourseDetails() {
   const [course, setCourse] = useState(null)
   const [status, setStatus] = useState('loading') // 'loading' | 'error' | 'not-found' | 'success'
   const [reloadKey, setReloadKey] = useState(0)
+  const [showDelete, setShowDelete] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
+  const navigate = useNavigate()
+  // Success message sent by the create/edit pages through navigate(..., { state })
+  const location = useLocation()
+  const successMessage = location.state?.message
 
   useEffect(() => {
     const controller = new AbortController()
@@ -40,6 +48,19 @@ function CourseDetails() {
     // Cancel the request if the user leaves the page or the id changes
     return () => controller.abort()
   }, [id, reloadKey])
+
+  async function handleDelete() {
+    setDeleting(true)
+    setDeleteError('')
+    try {
+      await deleteCourse(id)
+      navigate('/courses', { state: { message: 'Course deleted successfully.' } })
+    } catch {
+      setDeleting(false)
+      setShowDelete(false)
+      setDeleteError('Could not delete this course. Please try again.')
+    }
+  }
 
   const backLink = (
     <Link className="course-back-link" to="/courses">
@@ -95,8 +116,29 @@ function CourseDetails() {
     <section className="courses-page">
       {backLink}
 
+      {successMessage && (
+        <p className="form-success" role="status">
+          {successMessage}
+        </p>
+      )}
+      {deleteError && (
+        <p className="form-alert" role="alert">
+          {deleteError}
+        </p>
+      )}
+
       <article className="course-details">
-        <span className="course-code">{course.code}</span>
+        <div className="course-details-top">
+          <span className="course-code">{course.code}</span>
+          <div className="course-details-actions">
+            <Link className="secondary-button" to={`/courses/${id}/edit`}>
+              Edit
+            </Link>
+            <button className="danger-button" onClick={() => setShowDelete(true)} type="button">
+              Delete
+            </button>
+          </div>
+        </div>
         <h1>{course.name}</h1>
         <p className="course-instructor">{course.instructor}</p>
 
@@ -116,6 +158,16 @@ function CourseDetails() {
           </div>
         </dl>
       </article>
+
+      <ConfirmModal
+        busy={deleting}
+        confirmLabel="Delete course"
+        message={`"${course.name}" will be removed permanently. This cannot be undone.`}
+        onCancel={() => setShowDelete(false)}
+        onConfirm={handleDelete}
+        open={showDelete}
+        title="Delete this course?"
+      />
     </section>
   )
 }

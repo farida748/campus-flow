@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { getCourses } from '../../api/courses'
 import CourseCard from '../../components/courses/CourseCard'
 import CourseSearch from '../../components/courses/CourseSearch'
@@ -9,6 +10,9 @@ function CoursesList() {
   const [status, setStatus] = useState('loading') // 'loading' | 'error' | 'success'
   const [search, setSearch] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
+  // Success message sent after deleting a course
+  const location = useLocation()
+  const successMessage = location.state?.message
 
   useEffect(() => {
     const controller = new AbortController()
@@ -79,8 +83,19 @@ function CoursesList() {
           </p>
         </div>
 
-        <CourseSearch value={search} onChange={setSearch} />
+        <div className="courses-header-actions">
+          <CourseSearch value={search} onChange={setSearch} />
+          <Link className="primary-button" to="/courses/new">
+            + Add course
+          </Link>
+        </div>
       </header>
+
+      {successMessage && (
+        <p className="form-success" role="status">
+          {successMessage}
+        </p>
+      )}
 
       {courses.length === 0 ? (
         <p className="courses-empty">No courses yet.</p>
