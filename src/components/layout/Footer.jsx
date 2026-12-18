@@ -16,7 +16,6 @@ function Footer() {
           <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/courses">Courses</NavLink>
           <NavLink to="/tasks">Tasks</NavLink>
-          <NavLink to="/search">Search</NavLink>
           <NavLink to="/profile">Profile</NavLink>
         </nav>
 

@@ -16,12 +16,6 @@ const quickLinks = [
     icon: 'tasks',
   },
   {
-    title: 'Search',
-    description: 'Find the course or task you need without the clutter.',
-    to: '/search',
-    icon: 'search',
-  },
-  {
     title: 'Profile',
     description: 'Keep your student workspace and preferences in one place.',
     to: '/profile',

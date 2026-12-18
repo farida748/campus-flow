@@ -1,0 +1,29 @@
+/* Dark theme: overrides the color variables from index.css */
+:root[data-theme='dark'] {
+  --ink: #eef3f0;
+  --ink-soft: #b7c2bb;
+  --ink-faint: #8f9a93;
+  --page: #111613;
+  --surface: #1a211d;
+  --surface-soft: #222b26;
+  --line: #333e37;
+  --green-soft: #21352b;
+  --amber-soft: #3a2f1c;
+  --blue-soft: #1f2d3b;
+  --red-soft: #3b2423;
+  color-scheme: dark;
+}
+
+/* Navbar has a fixed light color, so change it here */
+:root[data-theme='dark'] .site-navbar,
+:root[data-theme='dark'] .primary-navigation.is-open {
+  background: #111613;
+}
+
+:root[data-theme='dark'] .site-navbar {
+  border-color: var(--line);
+}
+
+:root[data-theme='dark'] .nav-link.is-active {
+  color: #a9dcc2;
+}
