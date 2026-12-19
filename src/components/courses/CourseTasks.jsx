@@ -46,7 +46,7 @@ function CourseTasks({ courseId }) {
     <section className="course-tasks" aria-live="polite">
       <div className="course-tasks-header">
         <h2>Tasks for this course</h2>
-        {status === 'success' && <span>{tasks.length} tasks</span>}
+        {status === 'success' && <span>{tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}</span>}
       </div>
 
       {status === 'loading' && <p className="course-tasks-note">Loading tasks...</p>}
